@@ -56,5 +56,6 @@ factual read model; the coordinator remains responsible for interpreting its own
 The route enforces structural causal consistency in addition to the local principal policy.
 Orion-ops authenticates with its own bearer credential; its subject must match the durable
 outbox principal before recovery. Delegated `requested_by` remains attribution, not proof of
-human participation. Tasks must remain controlled and trusted under the LocalCodexExecutor
-limitation documented separately.
+human participation. The LocalCodexExecutor remains experimental and disabled in the v1
+operational launcher; any direct test Tasks must remain controlled and trusted, with its
+limitations documented separately.
