@@ -8,6 +8,9 @@ frontend/vite.config.d.ts
 .pytest_cache/
 .coverage
 .venv/
+build/
+dist/
+*.egg-info/
 *.db
 *.sqlite3
 

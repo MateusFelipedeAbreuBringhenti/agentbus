@@ -1,4 +1,15 @@
-# Local Codex Executor
+# Local Codex Executor — experimental, not enabled in v1
+
+> **Release boundary:** this adapter is retained for historical and test
+> coverage, but the v1 operational launcher cannot select it. The #009I-C0
+> feasibility gate demonstrated host process isolation but did not demonstrate
+> a supported separation between the authenticated Codex broker and all tool
+> execution. Do not treat the workspace-write configuration below as host-read
+> confidentiality. See `docs/isolation-feasibility.md`.
+
+The SDK dependency is not installed by the v1 base package. It is available
+only through the `codex-experimental` extra for probe and development work; the
+extra still does not register the adapter in the operational launcher.
 
 `LocalCodexExecutor` conecta o contrato neutro `WorkExecutor` ao Codex local já
 autenticado por uma conta ChatGPT. O AgentBus e o Runner não importam nem

@@ -15,6 +15,7 @@ from agentbus.auth import (
     InvalidCredential, PermissionDenied, PrincipalMismatch, ResourceAccessDenied,
     TestAuthenticator,
 )
+from agentbus import __version__
 
 from agentbus.database import Database
 from agentbus.execution_policy import ExecutionPolicy, TaskTypeNotAllowed, TestExecutionPolicy
@@ -182,7 +183,7 @@ def create_app(
         database.migrate()
         yield
 
-    app = FastAPI(title="AgentBus", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="AgentBus", version=__version__, lifespan=lifespan)
     app.state.database = database
 
     def active_policy() -> ExecutionPolicy:

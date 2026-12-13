@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentbus"
-version = "0.1.0"
-description = "Minimal local AgentBus API"
+version = "1.0.0"
+description = "Local control plane for authenticated, auditable agent work"
+readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115,<1",
     "httpx>=0.27,<1",
     "mcp>=2.2,<2.3",
-    "openai-codex>=0.158,<0.159",
     "pydantic>=2.10,<3",
     "uvicorn>=0.30,<1",
 ]
@@ -25,11 +25,18 @@ agentbus-runner = "agentbus.runner_cli:main"
 
 [project.optional-dependencies]
 test = [
+    "openai-codex>=0.158,<0.159",
     "pytest>=8,<10",
+]
+codex-experimental = [
+    "openai-codex>=0.158,<0.159",
 ]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+agentbus = ["migrations/*.sql"]
 
 [tool.pytest.ini_options]
 addopts = "-q"
