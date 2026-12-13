@@ -109,20 +109,22 @@ def test_user_systemd_enforces_memory_limit_on_child_process() -> None:
     systemd_run = shutil.which("systemd-run")
     if systemd_run is None:
         pytest.fail("systemd-run is required for the isolation feasibility gate")
-    unit = f"agentbus-c0-{uuid4().hex}.scope"
+    unit = f"agentbus-c0-{uuid4().hex}.service"
     try:
         result = subprocess.run(
             [
                 systemd_run,
                 "--user",
-                "--scope",
-                f"--unit={unit.removesuffix('.scope')}",
+                "--wait",
+                f"--unit={unit.removesuffix('.service')}",
                 "--quiet",
+                "--property=MemoryAccounting=yes",
                 "--property=MemoryMax=64M",
+                "--property=MemorySwapMax=0",
                 "--property=TasksMax=16",
-                "/usr/bin/sh",
+                "/usr/bin/python3",
                 "-c",
-                "/usr/bin/python3 -c 'bytearray(256 * 1024 * 1024)'",
+                "x=bytearray(256 * 1024 * 1024); print(len(x))",
             ],
             capture_output=True,
             text=True,
@@ -132,6 +134,7 @@ def test_user_systemd_enforces_memory_limit_on_child_process() -> None:
             [
                 "systemctl", "--user", "show", unit,
                 "--property=Result", "--property=MemoryPeak",
+                "--property=MemorySwapPeak",
             ],
             check=True,
             capture_output=True,
@@ -146,6 +149,7 @@ def test_user_systemd_enforces_memory_limit_on_child_process() -> None:
         assert result.returncode != 0
         assert observed["Result"] == "oom-kill"
         assert 0 < int(observed["MemoryPeak"]) <= 64 * 1024 * 1024
+        assert int(observed["MemorySwapPeak"]) == 0
     finally:
         subprocess.run(
             ["systemctl", "--user", "reset-failed", unit],

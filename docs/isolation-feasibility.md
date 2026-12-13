@@ -21,9 +21,9 @@ requires Bubblewrap and the user systemd manager. It verifies that:
 - the child receives a cleared environment;
 - the sandbox network namespace cannot reach an external address;
 - the user service manager accepts the contract's CPU, memory, and PID limits;
-- a child process that exceeds a smaller probe memory budget produces
-  `Result=oom-kill` in the transient systemd scope, with its recorded peak at or
-  below that cgroup's configured `MemoryMax`.
+- a child process that exceeds a smaller probe memory budget, with swap disabled
+  for that transient unit, produces `Result=oom-kill`; its recorded memory peak
+  stays at or below the cgroup's configured `MemoryMax` and its swap peak is zero.
 
 The probe does not read real user files or credentials. Sentinel names and
 synthetic environment values are used instead.
